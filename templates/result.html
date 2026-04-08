@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Result - HealthCare AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #38bdf8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: #1e293b; }
+
+        nav { background: var(--primary); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { color: white; text-decoration: none; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        .logo i { color: var(--accent); }
+
+        .container { max-width: 700px; margin: 4rem auto; padding: 0 1rem; }
+        .card { background: var(--card-bg); padding: 3rem; border-radius: 1.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); text-align: center; }
+
+        .result-title { font-size: 1.25rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+        .status-badge { display: inline-block; padding: 1rem 3rem; border-radius: 50px; font-size: 2rem; font-weight: 700; margin-bottom: 2rem; }
+        .status-high { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 2px solid var(--danger); }
+        .status-low { background: rgba(34, 197, 94, 0.1); color: var(--success); border: 2px solid var(--success); }
+
+        .prob-container { margin: 2rem 0; text-align: left; }
+        .prob-label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 600; }
+        .prob-bar { width: 100%; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+        .prob-fill { height: 100%; transition: width 1s ease-out; }
+
+        .recommendation { background: #f1f5f9; padding: 1.5rem; border-radius: 1rem; border-left: 5px solid #64748b; text-align: left; margin-top: 2rem; line-height: 1.8; }
+        .rec-high { border-left-color: var(--danger); }
+        .rec-low { border-left-color: var(--success); }
+
+        .btn-group { margin-top: 3rem; display: flex; gap: 1rem; justify-content: center; }
+        .btn { padding: 0.875rem 2rem; border-radius: 0.75rem; font-weight: 600; text-decoration: none; transition: 0.3s; }
+        .btn-home { background: #e2e8f0; color: var(--primary); }
+        .btn-predict { background: var(--primary); color: white; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo"><i class="fas fa-heartbeat"></i> HealthCare AI</a>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h3 class="result-title">Analysis Report</h3>
+            
+            <div class="status-badge {% if result.prediction == 1 %}status-high{% else %}status-low{% endif %}">
+                {{ result.risk_level }} Risk
+            </div>
+
+            <div class="prob-container">
+                <div class="prob-label">
+                    <span>Risk Probability</span>
+                    <span>{{ (result.probability * 100) | round(2) }}%</span>
+                </div>
+                <div class="prob-bar">
+                    <div class="prob-fill" style="width: {{ result.probability * 100 }}%; background: {% if result.prediction == 1 %}var(--danger){% else %}var(--success){% endif %};"></div>
+                </div>
+            </div>
+
+            <div class="recommendation {% if result.prediction == 1 %}rec-high{% else %}rec-low{% endif %}">
+                <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>
+                <strong>Clinical Advice:</strong><br>
+                {{ result.recommendation }}
+            </div>
+
+            <div class="btn-group">
+                <a href="/" class="btn btn-home">Back to Home</a>
+                <a href="/predict" class="btn btn-predict">New Assessment</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

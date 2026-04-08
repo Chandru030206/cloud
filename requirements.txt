@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+scikit-learn
+pandas
+numpy
+python-dotenv
+azure-storage-blob
+jinja2
+pytest
+httpx
+python-multipart
+bcrypt
+sqlalchemy

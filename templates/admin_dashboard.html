@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - HealthCare AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #0f172a; --accent: #38bdf8; --bg: #f8fafc; --card-bg: white; }
+        body { font-family: 'Inter', sans-serif; background: #f1f5f9; display: flex; min-height: 100vh; margin: 0; }
+        
+        .sidebar { width: 260px; background: var(--primary); color: white; padding: 2rem 1.5rem; position: fixed; height: 100vh; }
+        .sidebar .logo { font-size: 1.5rem; font-weight: 700; margin-bottom: 3rem; display: flex; align-items: center; gap: 0.75rem; color: white; text-decoration: none; }
+        .sidebar .logo i { color: var(--accent); }
+        .side-links { list-style: none; padding: 0; }
+        .side-links li { margin-bottom: 0.5rem; }
+        .side-links a { color: #94a3b8; text-decoration: none; display: flex; align-items: center; gap: 1rem; padding: 0.875rem 1rem; border-radius: 0.75rem; transition: 0.3s; font-size: 0.9375rem; }
+        .side-links a:hover, .side-links a.active { background: rgba(255,255,255,0.1); color: white; }
+
+        .main-content { margin-left: 260px; flex: 1; padding: 2.5rem 3.5rem; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; }
+        .top-bar h1 { font-size: 1.75rem; color: var(--primary); font-weight: 700; }
+        .admin-profile { display: flex; align-items: center; gap: 0.75rem; color: #475569; font-weight: 600; }
+        .admin-profile i { font-size: 2.25rem; color: var(--primary); }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+        .stat-card { background: white; padding: 1.75rem; border-radius: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .stat-card h3 { color: #64748b; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+        .stat-card .value { font-size: 2rem; font-weight: 700; color: var(--primary); }
+
+        .content-card { background: white; border-radius: 1.25rem; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .content-title { margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 1rem; border-bottom: 2px solid #f1f5f9; color: #64748b; font-size: 0.875rem; font-weight: 600; }
+        td { padding: 1.125rem 1rem; border-bottom: 1px solid #f1f5f9; font-size: 0.9375rem; }
+        
+        .badge { padding: 0.375rem 0.875rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; }
+        .badge-high { background: #fee2e2; color: #ef4444; }
+        .badge-low { background: #dcfce7; color: #22c55e; }
+
+        .btn-action { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.875rem; }
+        .btn-action:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="/" class="logo"><i class="fas fa-heartbeat"></i> HealthCare AI</a>
+        <ul class="side-links">
+            <li><a href="/admin/dashboard" class="{% if page == 'dashboard' %}active{% endif %}"><i class="fas fa-grid-2"></i> Dashboard</a></li>
+            <li><a href="/admin/predictions" class="{% if page == 'predictions' %}active{% endif %}"><i class="fas fa-file-medical"></i> Predictions</a></li>
+            <li><a href="/admin/users" class="{% if page == 'users' %}active{% endif %}"><i class="fas fa-users"></i> Users</a></li>
+            <li style="margin-top: 4rem;"><a href="/admin/login"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>
+                {% if page == 'dashboard' %}System Overview
+                {% elif page == 'predictions' %}Prediction History
+                {% elif page == 'users' %}Managed Users
+                {% endif %}
+            </h1>
+            <div class="admin-profile">
+                <span>Administrator</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+
+        {% if page == 'dashboard' %}
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Analytics</h3>
+                <div class="value">{{ stats.total_predictions }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Risk Index</h3>
+                <div class="value" style="color: #ef4444;">{{ stats.high_risk_percentage }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Server Health</h3>
+                <div class="value" style="color: #22c55e;">100%</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2 class="content-title">Recent Clinical Logs</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Risk Assessment</th>
+                        <th>Extracted Metrics</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in stats.recent_activity %}
+                    <tr>
+                        <td>{{ item.created_at.strftime('%Y-%m-%d %H:%M') if item.created_at else 'N/A' }}</td>
+                        <td><span class="badge {% if item.prediction == 'High' %}badge-high{% else %}badge-low{% endif %}">{{ item.prediction }}</span></td>
+                        <td style="color: #64748b;">ID: {{ item.patient_id }}, Glu: {{ item.glucose }}, BMI: {{ item.bmi }}</td>
+                        <td><a href="#" class="btn-action">View Report</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        {% if page == 'predictions' %}
+        <div class="content-card">
+            <h2 class="content-title">Full Clinical Records</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Patient ID</th>
+                        <th>Risk Level</th>
+                        <th>Clinical Data (Glu/BMI)</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in data %}
+                    <tr>
+                        <td>{{ item.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td style="font-weight: 600;">{{ item.patient_id }}</td>
+                        <td><span class="badge {% if item.prediction == 'High' %}badge-high{% else %}badge-low{% endif %}">{{ item.prediction }}</span></td>
+                        <td style="color: #64748b; font-size: 0.8125rem;">Glu: {{ item.glucose }}, BMI: {{ item.bmi }}, Age: {{ item.age }}</td>
+                        <td>{{ (item.probability * 100)|round(1) }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        {% if page == 'users' %}
+        <div class="content-card">
+            <h2 class="content-title">Administrative Personnel</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Username</th>
+                        <th>Email Address</th>
+                        <th>Assigned Role</th>
+                        <th>Manage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in data %}
+                    <tr>
+                        <td>#{{ user.id }}</td>
+                        <td style="font-weight: 600;">{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td><span style="color: var(--accent); font-weight: 600;">{{ user.role }}</span></td>
+                        <td><a href="#" class="btn-action" style="color: #ef4444;">Edit</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

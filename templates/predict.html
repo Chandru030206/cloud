@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Assessment - HealthCare AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #38bdf8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); }
+
+        nav { background: var(--primary); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .logo { color: white; font-size: 1.5rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+        .logo i { color: var(--accent); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .form-container { max-width: 800px; margin: 4rem auto; padding: 0 1rem; }
+        .card { background: var(--card-bg); padding: 2.5rem; border-radius: 1.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        
+        .card h2 { margin-bottom: 0.5rem; font-size: 2rem; color: var(--primary); }
+        .card p.desc { color: var(--text-light); margin-bottom: 2.5rem; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        label { font-size: 0.875rem; font-weight: 600; color: var(--text-light); }
+        input { padding: 0.75rem 1rem; border: 1.5px solid #e2e8f0; border-radius: 0.75rem; font-size: 1rem; transition: 0.3s; }
+        input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2); }
+
+        .btn { width: 100%; margin-top: 2rem; padding: 1rem; background: var(--primary); color: white; border: none; border-radius: 0.75rem; font-size: 1.125rem; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: #1e293b; transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.3); }
+
+        .error { background: #fef2f2; border: 1px solid #fee2e2; color: #ef4444; padding: 1rem; border-radius: 0.75rem; margin-bottom: 1.5rem; }
+
+        footer { text-align: center; padding: 3rem; color: var(--text-light); font-size: 0.875rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo"><i class="fas fa-heartbeat"></i> HealthCare AI</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/predict">Predict Risk</a></li>
+            <li><a href="/store">Medicine Store</a></li>
+        </ul>
+    </nav>
+
+    <div class="form-container">
+        <div class="card">
+            <h2>Patient Health Profile</h2>
+            <p class="desc">Please ensure the medical metrics provided are accurate for the best assessment.</p>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form action="/predict" method="post" class="form-grid">
+                <div class="form-group">
+                    <label>Pregnancies</label>
+                    <input type="number" name="Pregnancies" placeholder="e.g., 2" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Glucose Level (mg/dL)</label>
+                    <input type="number" name="Glucose" placeholder="e.g., 120" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Blood Pressure (mmHg)</label>
+                    <input type="number" name="BloodPressure" placeholder="e.g., 80" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Skin Thickness (mm)</label>
+                    <input type="number" name="SkinThickness" placeholder="e.g., 20" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Insulin (mu U/ml)</label>
+                    <input type="number" name="Insulin" placeholder="e.g., 85" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>BMI (Body Mass Index)</label>
+                    <input type="number" name="BMI" placeholder="e.g., 26.5" step="0.1" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Diabetes Pedigree Function</label>
+                    <input type="number" name="DiabetesPedigreeFunction" placeholder="e.g., 0.5" step="0.001" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Age (Years)</label>
+                    <input type="number" name="Age" placeholder="e.g., 35" required min="0">
+                </div>
+                <button type="submit" class="btn" style="grid-column: span 2;">Generate Risk Report</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 HealthCare AI Systems. All health data is processed securely.</p>
+    </footer>
+</body>
+</html>

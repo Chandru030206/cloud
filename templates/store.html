@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Store - HealthCare AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #38bdf8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: #1e293b; }
+
+        nav { background: var(--primary); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { color: white; text-decoration: none; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        .logo i { color: var(--accent); }
+
+        .container { max-width: 1200px; margin: 4rem auto; padding: 0 1rem; }
+        .header { margin-bottom: 3rem; text-align: center; }
+        .header h1 { font-size: 2.5rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .header p { color: #64748b; }
+
+        .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .med-card { background: var(--card-bg); border-radius: 1.5rem; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: 0.3s; display: flex; flex-direction: column; }
+        .med-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        
+        .med-image { height: 220px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .med-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .med-card:hover .med-image img { transform: scale(1.1); }
+        .med-info { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+        .med-name { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+        .med-desc { color: #64748b; font-size: 0.875rem; margin-bottom: 1.5rem; line-height: 1.5; }
+        
+        .med-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+        .price { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .btn-buy { background: var(--accent); color: var(--primary); padding: 0.625rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; cursor: pointer; border: none; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo"><i class="fas fa-heartbeat"></i> HealthCare AI</a>
+        <ul style="display: flex; gap: 2rem; list-style: none;">
+            <li><a href="/" style="color: #cbd5e1; text-decoration: none;">Home</a></li>
+            <li><a href="/predict" style="color: #cbd5e1; text-decoration: none;">Predict</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>Healthcare Pharmacy</h1>
+            <p>Quality medicines verified by our health experts.</p>
+        </div>
+
+        <div class="store-grid">
+            {% for med in medicines %}
+            <div class="med-card">
+                <div class="med-image">
+                    <img src="{{ url_for('static', path='images/' + med.image) }}" alt="{{ med.name }}" onerror="this.src='/static/images/default.png'">
+                </div>
+                <div class="med-info">
+                    <h3 class="med-name">{{ med.name }}</h3>
+                    <p class="med-desc">{{ med.description }}</p>
+                    <div class="med-footer">
+                        <span class="price">${{ med.price }}</span>
+                        <button class="btn-buy" onclick="alert('Item added to cart!')">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
