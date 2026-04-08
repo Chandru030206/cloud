@@ -44,6 +44,10 @@
         .btn { padding: 0.875rem 2rem; border-radius: 0.75rem; font-weight: 600; text-decoration: none; transition: 0.3s; }
         .btn-home { background: #e2e8f0; color: var(--primary); }
         .btn-predict { background: var(--primary); color: white; }
+        
+        /* Utility classes for dynamic colors */
+        .bg-danger { background-color: var(--danger) !important; }
+        .bg-success { background-color: var(--success) !important; }
     </style>
 </head>
 <body>
@@ -65,7 +69,14 @@
                     <span>{{ (result.probability * 100) | round(2) }}%</span>
                 </div>
                 <div class="prob-bar">
-                    <div class="prob-fill" style="width: {{ result.probability * 100 }}%; background: {% if result.prediction == 1 %}var(--danger){% else %}var(--success){% endif %};"></div>
+                    <div id="prob-fill-indicator" class="prob-fill" data-width="{{ (result.probability * 100) | round }}" data-prediction="{{ result.prediction }}"></div>
+                    <script>
+                        (function() {
+                            const el = document.getElementById('prob-fill-indicator');
+                            el.style.width = el.dataset.width + '%';
+                            el.style.backgroundColor = el.dataset.prediction === '1' ? 'var(--danger)' : 'var(--success)';
+                        })();
+                    </script>
                 </div>
             </div>
 
